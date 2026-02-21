@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SENSI GG Neon</title>
+<style>
+body {
+  margin:0;
+  font-family: 'Arial', sans-serif;
+  background: radial-gradient(circle at center, #000000, #05005a, #000000);
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Telas */
+.tela {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transition: 0.5s;
+}
+
+/* Neon title */
+.neon-title {
+  font-size: 3em;
+  color: #0ff;
+  text-shadow:
+    0 0 5px #0ff,
+    0 0 10px #0ff,
+    0 0 20px #0ff,
+    0 0 40px #0ff;
+  margin-bottom: 40px;
+  animation: neonPulse 1.5s infinite alternate;
+}
+
+@keyframes neonPulse {
+  0% { text-shadow:0 0 5px #0ff,0 0 10px #0ff; }
+  50% { text-shadow:0 0 20px #0ff,0 0 40px #0ff; }
+  100% { text-shadow:0 0 5px #0ff,0 0 10px #0ff; }
+}
+
+/* Neon buttons */
+.neon-btn {
+  font-size: 1.5em;
+  padding: 15px 40px;
+  margin: 10px;
+  border: 2px solid #0ff;
+  border-radius: 12px;
+  background: #000;
+  color: #0ff;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.neon-btn:hover {
+  box-shadow: 0 0 20px #0ff;
+}
+
+.neon-btn span {
+  position: relative;
+  z-index: 1;
+}
+
+/* Input neon */
+.neon-input {
+  font-size: 1.3em;
+  padding: 12px;
+  margin-bottom: 20px;
+  border: 2px solid #0ff;
+  border-radius: 10px;
+  background: #000;
+  color: #0ff;
+  text-align: center;
+}
+
+/* Resultado neon */
+.resultado {
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 12px;
+  border: 2px solid #ff0;
+  text-align: center;
+  color: #ff0;
+  font-size: 1.3em;
+  text-shadow: 0 0 10px #ff0, 0 0 20px #ff0;
+}
+</style>
+</head>
+<body>
+
+<!-- Tela Inicial -->
+<div class="tela" id="tela-inicio">
+  <div class="neon-title">🔥 SENSI GG 🔥</div>
+  <button class="neon-btn" onclick="abrirNome()"><span>Gerar Sensi</span></button>
+</div>
+
+<!-- Tela Nome -->
+<div class="tela" id="tela-nome" style="display:none;">
+  <div class="neon-title">Digite seu nome do celular</div>
+  <input type="text" class="neon-input" id="player-name" placeholder="Seu nome aqui">
+  <button class="neon-btn" onclick="prosseguirSensi()"><span>Prosseguir</span></button>
+</div>
+
+<!-- Tela Escolha Sensi -->
+<div class="tela" id="tela-sensi" style="display:none;">
+  <div class="neon-title">Escolha a sensibilidade</div>
+  <button class="neon-btn" onclick="gerarSensi(100,150)"><span>100 a 150</span></button>
+  <button class="neon-btn" onclick="gerarSensi(160,200)"><span>160 a 200</span></button>
+  <div class="resultado" id="resultado"></div>
+</div>
+
+<script>
+function abrirNome(){
+  document.getElementById('tela-inicio').style.display='none';
+  document.getElementById('tela-nome').style.display='flex';
+}
+
+function prosseguirSensi(){
+  const nome = document.getElementById('player-name').value.trim();
+  if(nome === ''){
+    alert('Digite seu nome!');
+    return;
+  }
+  document.getElementById('tela-nome').style.display='none';
+  document.getElementById('tela-sensi').style.display='flex';
+}
+
+function random(min,max){
+  return Math.floor(Math.random()*(max-min+1))+min;
+}
+
+function gerarSensi(min,max){
+  const nome = document.getElementById('player-name').value.trim();
+  const geral = random(min,max);
+  const red = random(min,max);
+  const mira2 = random(min,max);
+  const mira4 = random(min,max);
+  const awm = random(min,max);
+  const olhadinha = random(min,max);
+
+  document.getElementById('resultado').innerHTML=`
+    Jogador: ${nome}<br><br>
+    🔥 Geral: ${geral}<br>
+    🔴 Red Dot: ${red}<br>
+    🎯 Mira 2x: ${mira2}<br>
+    🎯 Mira 4x: ${mira4}<br>
+    🎯 AWM/Sniper: ${awm}<br>
+    👁 Olhadinha: ${olhadinha}
+  `;
+}
+</script>
+
+</body>
+  </html>
